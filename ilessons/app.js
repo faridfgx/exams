@@ -10,10 +10,17 @@ var TOTAL_LESSONS=UNITS.reduce(function(a,u){return a+u.lessons.length},0);
 
 /* ---------- أدوات ومصادر إضافية ---------- */
 var TOOLS=[
- {ic:'📝',c:'#e08a3c',t:'معاينة الإجابة النموذجية للفرض',d:'اطّلع على التصحيح النموذجي',img:'devoirsl1.webp'},
- {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows 7',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
- {ic:'📚',c:'#4f46e5',t:'امتحانات السنوات الماضية',d:'تدرّب على مواضيع سابقة',url:'https://exams.work.gd/'},
- {ic:'🧮',c:'#0d9488',t:'حساب المعدل',d:'احسب معدلك بسهولة',url:'https://exams.work.gd/calculmoyen.html'}
+  {ic:'📝',c:'#e08a3c',t:'معاينة الإجابة النموذجية للفرض',d:'اطّلع على التصحيح النموذجي',img:'devoirsl1.webp'},
+
+  {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows 7',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
+
+  {ic:'🌐',c:'#2563eb',t:'محاكي أساسيات الشبكات NetLab',d:'تعلّم الشبكات وجرّب ربط الأجهزة وإعداداتها',url:'https://csdocs.work.gd/netlab2.html'},
+
+  {ic:'🛡️',c:'#dc2626',t:'التدريب على أمن الحاسوب',d:'تعلّم أساسيات الحماية واختبر معلوماتك',url:'https://exams.work.gd/ilessons/cp_securite.html'},
+
+  {ic:'📚',c:'#4f46e5',t:'امتحانات السنوات الماضية',d:'تدرّب على مواضيع سابقة',url:'https://exams.work.gd/'},
+
+  {ic:'🧮',c:'#0d9488',t:'حساب المعدل',d:'احسب معدلك بسهولة',url:'https://exams.work.gd/calculmoyen.html'}
 ];
 
 /* ---------- أدوات ---------- */
