@@ -10,6 +10,9 @@ var TOTAL_LESSONS=UNITS.reduce(function(a,u){return a+u.lessons.length},0);
 
 /* ---------- أدوات ومصادر إضافية ---------- */
 var TOOLS=[
+ {
+  ic:'🔧',  c:'#0891b2',  t:'محاكي تركيب وصيانة الحاسوب PC Lab',  d:'تدرّب على تركيب المكونات وتوصيلها وصيانة الحاسوب',  url:'https://www.eniun.com/pclab/'},
+
   {ic:'📝',c:'#e08a3c',t:'معاينة الإجابة النموذجية للفرض',d:'اطّلع على التصحيح النموذجي',img:'devoirsl1.webp'},
 
   {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows ',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
