@@ -12,7 +12,7 @@ var TOTAL_LESSONS=UNITS.reduce(function(a,u){return a+u.lessons.length},0);
 var TOOLS=[
   {ic:'📝',c:'#e08a3c',t:'معاينة الإجابة النموذجية للفرض',d:'اطّلع على التصحيح النموذجي',img:'devoirsl1.webp'},
 
-  {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows 7',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
+  {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows ',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
 
   {ic:'🌐',c:'#2563eb',t:'محاكي أساسيات الشبكات NetLab',d:'تعلّم الشبكات وجرّب ربط الأجهزة وإعداداتها',url:'https://csdocs.work.gd/netlab2.html'},
 
