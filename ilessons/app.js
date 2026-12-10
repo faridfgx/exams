@@ -8,12 +8,20 @@ var UNITS=[
 ];
 var TOTAL_LESSONS=UNITS.reduce(function(a,u){return a+u.lessons.length},0);
 
-/* ---------- أدوات ومصادر إضافية ---------- */
+/* ---------- أدوات ومصادر إضافية ----------
+   - url  : رابط خارجي يفتح في تبويب جديد
+   - img  : صورة واحدة تُعرض في العارض
+   - imgs : عدة صور (مصفوفة) تُعرض في العارض فوق بعضها
+*/
 var TOOLS=[
  {
   ic:'🔧',  c:'#0891b2',  t:'محاكي تركيب وصيانة الحاسوب PC Lab',  d:'تدرّب على تركيب المكونات وتوصيلها وصيانة الحاسوب',  url:'https://www.eniun.com/pclab/'},
 
   {ic:'📝',c:'#e08a3c',t:'معاينة الإجابة النموذجية للفرض',d:'اطّلع على التصحيح النموذجي',img:'devoirsl1.webp'},
+
+  {ic:'📝',c:'#7c3aed',t:'الإجابة النموذجية لإختبار ج م ع ت',d:'اطّلع على التصحيح النموذجي للاختبار',imgs:['sp12.webp','sp23.webp']},
+
+  {ic:'📝',c:'#be185d',t:'الإجابة النموذجية لإختبار ج م أ',d:'اطّلع على التصحيح النموذجي للاختبار',imgs:['lp12.webp','lp3.webp']},
 
   {ic:'💿',c:'#d97706',t:'محاكاة تثبيت Windows ',d:'جرّب خطوات التثبيت تفاعليا',url:'https://csdocs.work.gd/win7sim.html'},
 
@@ -42,13 +50,19 @@ function getProg(){try{return JSON.parse(ls('ts_prog:'+sid(cur))||'{}')||{}}catc
 function setUnit(k,st){var p=getProg();p[k]=st;ls('ts_prog:'+sid(cur),JSON.stringify(p));pushUnit(k,st)}
 function brand(){return '<div class="brand"><span class="logo">💻</span><span class="tx">رحلة المعلوماتية</span></div>'}
 
-/* ---------- عارض الصور ---------- */
-function openImg(src,title){
+/* ---------- عارض الصور (صورة واحدة أو عدة صور) ---------- */
+function openImg(srcs,title){
+  if(!Array.isArray(srcs))srcs=[srcs];
+  var links=srcs.map(function(s,i){
+    return '<a class="btn ghost sm" href="'+esc(s)+'" target="_blank" rel="noopener">'+(srcs.length>1?'صورة '+(i+1)+' ':'فتح في تبويب ')+'↗</a>';
+  }).join('');
+  var imgs=srcs.map(function(s,i){
+    return '<img src="'+esc(s)+'" alt="'+esc(title)+(srcs.length>1?' - '+(i+1):'')+'">';
+  }).join('');
   var o=document.createElement('div');o.className='lb';
-  o.innerHTML='<div class="lb-bar"><div class="tt">'+esc(title)+'</div>'+
-    '<a class="btn ghost sm" href="'+esc(src)+'" target="_blank" rel="noopener">فتح في تبويب ↗</a>'+
+  o.innerHTML='<div class="lb-bar"><div class="tt">'+esc(title)+'</div>'+links+
     '<button class="btn ghost sm" id="lbx">✕ إغلاق</button></div>'+
-    '<div class="lb-body" id="lbb"><img src="'+esc(src)+'" alt="'+esc(title)+'"></div>';
+    '<div class="lb-body" id="lbb">'+imgs+'</div>';
   document.body.appendChild(o);
   function close(){o.remove();document.removeEventListener('keydown',key)}
   function key(e){if(e.key==='Escape')close()}
@@ -220,8 +234,9 @@ function showDash(){
       '</div></section>'+
     '<div class="sec-title"><h2>أدوات ومصادر إضافية</h2><span>تدرّب وراجع بنفسك</span></div>'+
     '<div class="tools">'+TOOLS.map(function(t,i){
-      var inner='<span class="ti">'+t.ic+'</span><span class="tx2"><b>'+esc(t.t)+'</b><small>'+esc(t.d)+'</small></span><span class="ar">'+(t.img?'🔍':'↗')+'</span>';
-      return t.img
+      var hasImg=!!(t.img||t.imgs);
+      var inner='<span class="ti">'+t.ic+'</span><span class="tx2"><b>'+esc(t.t)+'</b><small>'+esc(t.d)+'</small></span><span class="ar">'+(hasImg?'🔍':'↗')+'</span>';
+      return hasImg
         ?'<button class="tool" style="--c:'+t.c+'" data-img="'+i+'">'+inner+'</button>'
         :'<a class="tool" style="--c:'+t.c+'" href="'+t.url+'" target="_blank" rel="noopener">'+inner+'</a>';
     }).join('')+'</div>'+
@@ -234,7 +249,11 @@ function showDash(){
     b.onclick=function(){openUnit(UNITS.filter(function(u){return u.k===b.dataset.u})[0])};
   });
   Array.prototype.forEach.call(app.querySelectorAll('[data-img]'),function(b){
-    b.onclick=function(){var t=TOOLS[+b.dataset.img];openImg(t.img+'?v='+V,t.t)};
+    b.onclick=function(){
+      var t=TOOLS[+b.dataset.img];
+      var list=(t.imgs||[t.img]).map(function(s){return s+'?v='+V});
+      openImg(list,t.t);
+    };
   });
   window.scrollTo(0,0);
 }
