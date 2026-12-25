@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المستوى 01 | أساسيات الذكاء الاصطناعي واستكشاف الأدوات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fda4af;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #86efac;
+      --radius: 13px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 14.5px; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .en {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.88em;
+      font-weight: 500;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 60px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--ink); font-family: inherit; font-size: 0.84rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    /* Cover */
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, var(--accent-dark) 70%, var(--accent) 100%);
+      color: #fff; border-radius: 18px; padding: 28px 30px 24px;
+      margin-bottom: 18px; position: relative; overflow: hidden;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .badge-light { background: #fff; color: var(--accent-dark); border: none; }
+    .cover h1 { font-size: 1.9rem; line-height: 1.3; font-weight: 700; margin-bottom: 4px; }
+    .cover-en {
+      font-family: "IBM Plex Mono", monospace; direction: ltr; text-align: right;
+      font-size: 0.9rem; color: rgba(255,255,255,0.82); margin-bottom: 14px;
+    }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .meta-item {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 8px 12px;
+    }
+    .meta-item small { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.75); }
+    .meta-item strong { font-size: 0.88rem; }
+    .ratio-bar {
+      display: flex; height: 28px; border-radius: 8px; overflow: hidden;
+      font-size: 0.78rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.25);
+    }
+    .r20 { width: 20%; min-width: 115px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; }
+    .r80 { width: 80%; background: #ffffff; color: var(--accent-dark); display: flex; align-items: center; justify-content: center; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .part-banner {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap;
+      padding: 12px 18px; border-radius: 12px; margin: 22px 0 14px;
+      border-right: 6px solid var(--accent);
+      background: var(--accent-soft); border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border); border-left: 1px solid var(--accent-border);
+      break-after: avoid; page-break-after: avoid;
+    }
+    .part-banner.theory { border-right-color: #0f172a; background: #f1f5f9; border-color: var(--line-strong); border-right-width: 6px; border-right-color: #0f172a; }
+    .part-banner h2 { font-size: 1.18rem; color: var(--ink); }
+    .time-pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--accent); color: #fff; white-space: nowrap;
+    }
+    .part-banner.theory .time-pill { background: #0f172a; }
+
+    h3 { font-size: 1.02rem; color: var(--accent-dark); margin-bottom: 8px; break-after: avoid; }
+    h4 { font-size: 0.92rem; color: var(--ink); margin-bottom: 6px; }
+    p + p { margin-top: 8px; }
+    ul, ol { padding-right: 20px; }
+    li { margin-bottom: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+
+    .obj-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .obj-list li {
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 8px; padding: 8px 11px; font-size: 0.86rem; color: var(--ink);
+    }
+    .obj-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px; padding: 12px 15px; margin: 12px 0;
+      font-size: 0.88rem; break-inside: avoid;
+    }
+    .callout.gold { background: var(--warn-soft); border: 1px solid var(--warn-border); border-right: 4px solid var(--warn); }
+    .callout.red { background: var(--danger-soft); border: 1px solid var(--danger-border); border-right: 4px solid var(--danger); }
+    .callout.green { background: var(--ok-soft); border: 1px solid var(--ok-border); border-right: 4px solid var(--ok); }
+    .callout strong { color: var(--ink); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: right; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--ink); font-weight: 700; font-size: 0.8rem; }
+    .write-cell { height: 40px; background: #fcfcfd; }
+
+    /* Glossary */
+    .glossary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .g-item {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px;
+      font-size: 0.81rem; break-inside: avoid;
+    }
+    .g-item .en { display: block; color: var(--accent-dark); font-weight: 700; margin-bottom: 2px; font-size: 0.82rem; text-align: right; }
+    .g-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    /* Lab cards */
+    .lab {
+      background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 14px; overflow: hidden; margin-bottom: 18px;
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .lab-head {
+      background: var(--accent-soft); border-bottom: 1px solid var(--accent-border);
+      padding: 11px 18px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .lab-head h3 { margin: 0; color: var(--accent-dark); font-size: 1rem; }
+    .lab-time {
+      font-size: 0.78rem; font-weight: 700; background: #fff; color: var(--accent-dark);
+      border: 1px solid var(--accent-border); padding: 2px 10px; border-radius: 999px;
+    }
+    .lab-body { padding: 14px 18px; }
+    .steps { counter-reset: st; list-style: none; padding: 0; margin: 10px 0; }
+    .steps li {
+      counter-increment: st; position: relative; padding-right: 30px; margin-bottom: 7px;
+      font-size: 0.88rem; color: var(--ink-soft);
+    }
+    .steps li::before {
+      content: counter(st); position: absolute; right: 0; top: 3px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 0.74rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Prompt box */
+    .prompt-box {
+      background: #0f172a; color: #f1f5f9; border-radius: 10px;
+      margin: 10px 0; overflow: hidden; border: 1px solid #1e293b;
+      break-inside: avoid;
+    }
+    .prompt-head {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #1e293b; padding: 6px 12px; font-size: 0.78rem; color: #cbd5e1;
+    }
+    .copy-btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 3px 10px; border-radius: 6px; font-family: inherit;
+      font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    .prompt-box pre {
+      padding: 12px 14px; font-family: "Cairo", "IBM Plex Mono", sans-serif;
+      font-size: 0.84rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+      direction: rtl; text-align: right; color: #f8fafc;
+    }
+    .prompt-box.ltr pre {
+      font-family: "IBM Plex Mono", Consolas, monospace; direction: ltr; text-align: left; font-size: 0.8rem;
+    }
+    .var { color: #5eead4; font-weight: 600; }
+
+    /* Printable worksheet */
+    .worksheet {
+      border: 1.5px dashed var(--accent); border-radius: 10px;
+      background: #fafefe; padding: 12px 14px; margin-top: 10px;
+      break-inside: avoid;
+    }
+    .worksheet-title { font-size: 0.84rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; }
+    .line-pad {
+      border-bottom: 1px solid #cbd5e1; height: 26px; width: 100%; margin-bottom: 4px;
+    }
+
+    /* Checklist & Rubric */
+    .checklist { list-style: none; padding: 0; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 0.87rem;
+      cursor: pointer; user-select: none;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .chk-box {
+      width: 16px; height: 16px; min-width: 16px; margin-top: 4px;
+      border: 1.8px solid var(--accent); border-radius: 4px; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700;
+      color: #fff; background: #fff; transition: all 0.15s ease;
+    }
+    .checklist li.checked .chk-box {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .checklist li.checked .chk-box::after { content: "✓"; }
+    .checklist li.checked { color: var(--muted); text-decoration: line-through; }
+
+    /* Learning-Try-Check Flow & Links */
+    .flow-bar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    .flow-pill {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 9px 12px; font-size: 0.82rem; display: flex; align-items: center; gap: 8px;
+    }
+    .flow-pill strong { color: var(--accent-dark); display: block; font-size: 0.85rem; }
+    .flow-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem;
+      font-weight: 700; background: var(--accent-soft); color: var(--accent-dark);
+      border: 1px solid var(--accent-border); margin-left: 6px; vertical-align: middle;
+    }
+    .flow-tag.try { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .flow-tag.check { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+    .flow-tag.info { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+
+    .link-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    .model-link {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line-strong);
+      background: #f8fafc; text-decoration: none; color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+      break-inside: avoid;
+    }
+    .model-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .model-link .m-name { font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 700; font-size: 0.84rem; color: var(--accent-dark); direction: ltr; text-align: right; }
+    .model-link .m-cat { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .model-link .m-url { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.69rem; color: #475569; direction: ltr; text-align: right; margin-top: 4px; word-break: break-all; }
+
+    .icdf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+    .icdf-card {
+      background: #f8fafc; border: 1px solid var(--line-strong); border-top: 4px solid var(--accent);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; break-inside: avoid;
+    }
+    .icdf-letter {
+      font-family: "IBM Plex Mono", Consolas, monospace; font-size: 1.25rem; font-weight: 700;
+      color: var(--accent-dark); display: block; line-height: 1.2;
+    }
+
+    .mini-try-check {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: #f8fafc; border: 1px dashed var(--line-strong); font-size: 0.84rem;
+      break-inside: avoid;
+    }
+
+    /* Traffic light */
+    .traffic-card { border-radius: 10px; padding: 12px; font-size: 0.83rem; }
+    .traffic-card h4 { margin-bottom: 5px; }
+    .tl-green { background: #f0fdf4; border: 1.5px solid #86efac; }
+    .tl-green h4 { color: #15803d; }
+    .tl-yellow { background: #fffbeb; border: 1.5px solid #fcd34d; }
+    .tl-yellow h4 { color: #b45309; }
+    .tl-red { background: #fff1f2; border: 1.5px solid #fda4af; }
+    .tl-red h4 { color: #be123c; }
+
+    /* Footer nav */
+    .page-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 24px; flex-wrap: wrap;
+      padding-top: 16px; border-top: 1px solid var(--line);
+    }
+    .print-footer { display: none; }
+
+    @media (max-width: 760px) {
+      .meta-grid, .grid-2, .grid-3, .obj-list, .glossary, .flow-bar, .link-grid, .icdf-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 11mm 12mm 13mm 12mm; }
+    @media print {
+      body { background: #fff; font-size: 10.5px; line-height: 1.52; }
+      .wrap { max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .cover, .part-banner, .lab-head, .prompt-box, .prompt-head, .obj-list li,
+      .traffic-card, .callout, .r20, .r80, .steps li::before, th, .badge {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .cover { padding: 18px 20px; border-radius: 12px; }
+      .prompt-box { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #94a3b8; }
+      .prompt-head { background: #e2e8f0 !important; color: #0f172a !important; }
+      .prompt-box pre { color: #0f172a !important; font-size: 9.8px; }
+      .var { color: #0f766e !important; }
+      .page-break { page-break-before: always; break-before: page; }
+      .print-footer {
+        display: flex; justify-content: space-between;
+        margin-top: 14px; padding-top: 8px; border-top: 1px solid #cbd5e1;
+        font-size: 8.5px; color: #64748b;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar no-print">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="index.html">← فهرس الدورة</a>
+        <a class="btn" href="level-02-prompt-engineering.html">المستوى التالي: هندسة الأوامر →</a>
+      </div>
+      <button class="btn btn-accent" onclick="window.print()">طباعة / حفظ كملف PDF</button>
+    </nav>
+
+    <!-- COVER -->
+    <header class="cover">
+      <div class="cover-top">
+        <span class="badge">سلسلة إتقان الذكاء الاصطناعي للأساتذة • الطور الثانوي (الجزائر)</span>
+        <span class="badge badge-light">المستوى 01 من 08 • المستكشف الواعي</span>
+      </div>
+      <h1>أساسيات الذكاء الاصطناعي واستكشاف الأدوات</h1>
+      <div class="cover-en">Level 01 — AI Foundations, Tool Landscape &amp; Safe Classroom Adoption</div>
+      <div class="meta-grid">
+        <div class="meta-item"><small>الزمن الإجمالي</small><strong>120 دقيقة / ساعتان (+30 د توسّع)</strong></div>
+        <div class="meta-item"><small>محور التصويت</small><strong>#4 اكتشاف الأدوات + تمهيد #1</strong></div>
+        <div class="meta-item"><small>المتطلب السابق</small><strong>لا يوجد (نقطة البداية)</strong></div>
+        <div class="meta-item"><small>المُخرج النهائي</small><strong>مصفوفة أدواتي الأسبوعية</strong></div>
+      </div>
+      <div class="ratio-bar">
+        <div class="r20">20% نظري • 24 د</div>
+        <div class="r80">80% مختبرات وتطبيق عملي مباشر • 96 دقيقة</div>
+      </div>
+    </header>
+
+    <!-- HOW TO USE THIS LEARNING PAPER -->
+    <div class="flow-bar">
+      <div class="flow-pill"><span>📘</span><div><strong>1. تعلّم (<span class="en">Learn</span>)</strong>افهم المفاهيم الأساسية دون تعقيد تقني.</div></div>
+      <div class="flow-pill"><span>🧪</span><div><strong>2. جرّب (<span class="en">Try</span>)</strong>طبّق فوراً بأوامر جاهزة على مادتك.</div></div>
+      <div class="flow-pill"><span>✅</span><div><strong>3. تحقّق (<span class="en">Check</span>)</strong>علّم على المربعات للتأكد من إتقانك.</div></div>
+      <div class="flow-pill"><span>🗂️</span><div><strong>4. مرجعك (<span class="en">Info</span>)</strong>روابط النماذج وقواعد الأمان على مكتبك.</div></div>
+    </div>
+
+    <!-- OBJECTIVES -->
+    <section class="card">
+      <h3>أهداف الإتقان (بنهاية هذا المستوى ستتمكن من...)</h3>
+      <ul class="obj-list">
+        <li>تفسير آلية عمل النماذج اللغوية وسبب حدوث «الهلوسة» (<span class="en">Hallucination</span>) بلغة تربوية مبسّطة.</li>
+        <li>التمييز بين 5 فئات من أدوات الذكاء الاصطناعي للأساتذة واختيار الأنسب لكل مهمة في أقل من دقيقة.</li>
+        <li>اكتشاف المعلومات غير الدقيقة والتحقق منها عبر أدوات الاستشهاد بالمصادر والمنهج الرسمي.</li>
+        <li>تطبيق قاعدة الخصوصية (الأخضر / الأصفر / الأحمر) لحماية بيانات الطلاب قبل لصق أي نص.</li>
+      </ul>
+      <div class="callout gold" style="margin-bottom:0;">
+        <strong>حقيبة الأدوات المطلوبة (الخطط المجانية تكفي):</strong>
+        حساب واحد على مساعد عام مثل (<span class="en">ChatGPT</span> أو <span class="en">Gemini</span> أو <span class="en">Claude</span>) + أداة بحث موثّق مثل (<span class="en">Perplexity</span> أو <span class="en">NotebookLM</span>) + دفتر الملاحظات أو نسخة مطبوعة من هذا الكتيّب.
+        <span style="color:var(--muted);">ملاحظة: نركّز على الفئات والمعايير لأن الأسماء والمزايا تتجدد باستمرار.</span>
+      </div>
+    </section>
+
+    <!-- PART 1: THEORY 20% -->
+    <div class="part-banner theory">
+      <h2>الجزء الأول: الأساس النظري المركّز (<span class="en">Mental Models</span>)</h2>
+      <span class="time-pill">20% • 24 دقيقة (+ تطبيقات مصغّرة)</span>
+    </div>
+
+    <section class="card">
+      <h3>1.1 كيف يفكّر الذكاء الاصطناعي التوليدي في 30 ثانية؟</h3>
+      <p style="font-size:0.9rem; color:var(--ink-soft);">
+        الذكاء الاصطناعي اللغوي (<span class="en">LLM</span>) ليس «موسوعة تحفظ الحقائق»، بل هو <strong>مُحرك تنبّؤ ذكي للغاية بالكلمة التالية</strong> تدرّب على مليارات النصوص. لهذا السبب يبدع في الصياغة والتنظيم وتوليد الأفكار، لكنه قد يخترع مرجعاً!
+      </p>
+      <svg viewBox="0 0 860 125" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="margin-top:10px;" role="img" aria-label="كيف يعمل النموذج اللغوي">
+        <defs>
+          <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+          </marker>
+        </defs>
+        <g font-family="Cairo, sans-serif" text-anchor="middle">
+          <rect x="655" y="18" width="190" height="82" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="750" y="47" font-size="13" font-weight="700" fill="#115e59">1. مدخلاتك (السياق)</text>
+          <text x="750" y="69" font-size="11" fill="#334155">السؤال + القسم + المنهج</text>
+          <text x="750" y="87" font-size="10" fill="#64748b">Context Window</text>
+
+          <line x1="650" y1="59" x2="608" y2="59" stroke="#0f766e" stroke-width="2" marker-end="url(#ar1)"/>
+
+          <rect x="405" y="18" width="198" height="82" rx="12" fill="#0f172a"/>
+          <text x="504" y="47" font-size="13" font-weight="700" fill="#5eead4">2. توقّع الأنماط</text>
+          <text x="504" y="69" font-size="11" fill="#e2e8f0">يرجّح الكلمة الأنسب إحصائياً</text>
+          <text x="504" y="87" font-size="10" fill="#94a3b8">لا «يفهم» الحقيقة كالإنسان</text>
+
+          <line x1="400" y1="59" x2="358" y2="59" stroke="#0f766e" stroke-width="2" marker-end="url(#ar1)"/>
+
+          <rect x="200" y="18" width="153" height="82" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="276" y="47" font-size="13" font-weight="700" fill="#b45309">3. مسودة أولى</text>
+          <text x="276" y="69" font-size="11" fill="#334155">سريعة، منظّمة، إبداعية</text>
+          <text x="276" y="87" font-size="10" fill="#b45309">قد تحوي خطأً خفياً!</text>
+
+          <line x1="195" y1="59" x2="155" y2="59" stroke="#0f766e" stroke-width="2" marker-end="url(#ar1)"/>
+
+          <rect x="10" y="18" width="140" height="82" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="80" y="47" font-size="13" font-weight="700" fill="#15803d">4. مراجعة الأستاذ</text>
+          <text x="80" y="69" font-size="11" fill="#334155">تخصيص + تحقق علمي</text>
+          <text x="80" y="87" font-size="10" fill="#15803d">Human-in-the-Loop</text>
+        </g>
+      </svg>
+      <div class="callout green" style="margin-bottom:0;">
+        <strong>القاعدة الذهبية:</strong> الذكاء الاصطناعي ينجز لك <strong>الـ80% المتعبة</strong> (المسودات، الأفكار، التنويع)، لكن <strong>الـ20% الأهم</strong> (القيم التربوية، الدقة العلمية، معرفة طلابك) ملكٌ لك وحدك.
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag">تعلّم</span> 1.2 كيف يوسّع الذكاء الاصطناعي آفاق معرفتك؟ (من المعلوم إلى ما وراء المجهول)</h3>
+      <p style="font-size:0.89rem; color:var(--ink-soft);">
+        لا يقتصر دور الذكاء الاصطناعي على تسريع ما تعرفه مسبقاً، بل ينقلك عبر 3 دوائر معرفية متتالية:
+      </p>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="traffic-card" style="background:#f8fafc; border:1.5px solid #cbd5e1;">
+          <h4>1. ما نعرفه (<span class="en">Known Knowns</span>)</h4>
+          معلوماتك ومهاراتك الحالية في تخصصك. الذكاء الاصطناعي يسرّع صياغتها وتنظيمها في ثوانٍ بدلاً من ساعات.
+        </div>
+        <div class="traffic-card" style="background:#eff6ff; border:1.5px solid #93c5fd;">
+          <h4 style="color:#1d4ed8;">2. ما نعرف أننا لا نعرفه (<span class="en">Known Unknowns</span>)</h4>
+          فجوات أو مهارات تدرك أنك تحتاجها (مثل تصميم أداة تفاعلية أو تحليل بيانات). الذكاء الاصطناعي يشرحها لك خطوة بخطوة.
+        </div>
+        <div class="traffic-card" style="background:#f0fdfa; border:1.5px solid #5eead4;">
+          <h4 style="color:var(--accent-dark);">3. ما وراء ما لا نعرف أننا لا نعرفه (<span class="en">Unknown Unknowns</span>)</h4>
+          أفكار وروابط وفرص لم يخطر ببالك أصلاً وجودها! يكشف لك الذكاء الاصطناعي زوايا جديدة ومناهج عابرة للتخصصات لم تكن لتسأل عنها وحدك.
+        </div>
+      </div>
+      <div class="mini-try-check">
+        <span class="flow-tag try">جرّب الآن</span> اسأل أداتك: <em>«أنا أستاذ [المادة] في الثانوية بالجزائر، ما أهم 3 تطبيقات أو أفكار حديثة في تعليم مادتي لا يعرفها أغلب الأساتذة ولا يخطر ببالهم السؤال عنها؟»</em>
+        <ul class="checklist" style="margin-top:6px;">
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span><strong>تحقّق:</strong> اكتشفت فكرة واحدة على الأقل لم تكن في حسباني سابقاً.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag">تعلّم</span> 1.3 ثورة مهارات الحاسوب والبرمجة: من «يحتاج مبرمجاً» إلى «يصنعه أي مبتدئ»</h3>
+      <div class="grid-2">
+        <div>
+          <h4>مهارات الحاسوب للجميع (حتى للمبتدئ <span class="en">Noob</span>)</h4>
+          <p style="font-size:0.87rem; color:var(--ink-soft);">
+            مهام رقمية كانت تتطلب سابقاً مبرمجاً محترفاً أو سنوات من الخبرة في الحاسوب (مثل بناء صفحة ويب تفاعلية، حاسبة درجات، لعبة مراجعة للقسم، أو أتمتة ملفات) أصبح بإمكان <strong>المستخدم الهاوي أو حتى المبتدئ تماماً</strong> إنشاؤها اليوم بمجرد وصف ما يريده بلغة طبيعية واضحة!
+          </p>
+        </div>
+        <div>
+          <h4>أهمية الذكاء الاصطناعي في البرمجة (<span class="en">AI for Coding</span>)</h4>
+          <ul style="font-size:0.86rem;">
+            <li><strong>بناء حلولك الخاصة:</strong> صمّم أدوات للقسم تناسب تلاميذك بدلاً من انتظار تطبيقات جاهزة.</li>
+            <li><strong>شرح وإصلاح الأخطاء:</strong> يكتب الشيفرة (<span class="en">Code</span>)، يشرح كل سطر، ويصلح الأعطال (<span class="en">Debugging</span>) فوراً.</li>
+            <li><strong>جسر للابتكار:</strong> يزيل الحاجز التقني ويركّز جهدك على الفكرة التربوية وجودة التجربة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mini-try-check">
+        <span class="flow-tag try">جرّب الآن</span> اختر تخصصك وانسخ أحد الأوامر التالية في <span class="en">ChatGPT</span> أو <span class="en">Claude</span> أو <span class="en">Gemini</span>، ثم احفظ الكود كملف <span class="en">HTML</span> وافتحه في المتصفح:
+        <div class="prompt-box" style="margin-top:8px;">
+          <div class="prompt-head"><span>🔬 العلوم (Science) — لعبة أعضاء جسم الإنسان</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الأمر</button></div>
+          <pre>أنا أستاذ علوم ولا أعرف البرمجة. اصنع لي لعبة في ملف HTML واحد: يسحب التلميذ كل عضو من جسم الإنسان إلى مكانه الصحيح، وعند النجاح تظهر وظيفته في جملة بسيطة. أضف عدّاد نقاط وزر إعادة.</pre>
+        </div>
+        <p style="font-size:0.81rem; color:var(--accent-dark); margin-bottom:8px;"><strong>💡 فكرة تطوير:</strong> أضف للطلب: <em>«اجعل اللعبة بمستويين (السهل: أسماء الأعضاء ظاهرة، والصعب: بدون أسماء) مع مؤقت تنازلي 60 ثانية».</em></p>
+
+        <div class="prompt-box">
+          <div class="prompt-head"><span>🇬🇧 الإنجليزية (English) — لعبة ترتيب الجمل</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الأمر</button></div>
+          <pre>أنا أستاذ لغة إنجليزية ولا أعرف البرمجة. اصنع لي لعبة في ملف HTML واحد: تظهر كلمات مبعثرة، ويرتبها التلميذ ليكوّن جملة إنجليزية صحيحة، مع زر لسماع الجملة. أعطني خانة أكتب فيها جمل درسي بنفسي.</pre>
+        </div>
+        <p style="font-size:0.81rem; color:var(--accent-dark); margin-bottom:8px;"><strong>💡 فكرة تطوير:</strong> أضف للطلب: <em>«أضف زراً لحفظ الجمل في المتصفح (LocalStorage) وتلميحاً يظهر بعد محاولتين خاطئتين».</em></p>
+
+        <div class="prompt-box">
+          <div class="prompt-head"><span>⚡ الفيزياء (Physics) — محاكاة القذيفة</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الأمر</button></div>
+          <pre>أنا أستاذ فيزياء ولا أعرف البرمجة. اصنع لي محاكاة قذيفة في ملف HTML واحد: يغيّر التلميذ زاوية الإطلاق والسرعة، ويرى المسار والمدى وأقصى ارتفاع، مع هدف يحاول إصابته. أهمل مقاومة الهواء.</pre>
+        </div>
+        <p style="font-size:0.81rem; color:var(--accent-dark); margin-bottom:6px;"><strong>💡 فكرة تطوير:</strong> أضف للطلب: <em>«ارسم مسارين بلونين مختلفين للمقارنة بين رميتين، وأضف خيار تغيير الجاذبية (الأرض / القمر)».</em></p>
+
+        <ul class="checklist" style="margin-top:6px;">
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span><strong>تحقّق:</strong> جرّبتُ أحد الأوامر الثلاثة وأدركت كيف يمكنني توليد أداة رقمية عملية دون كتابة سطر برمجي واحد بيدي.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag">تعلّم</span> 1.4 دمج منهجية <span class="en">STEAM</span> في التعليم باستخدام أدوات الذكاء الاصطناعي</h3>
+      <p style="font-size:0.88rem; color:var(--ink-soft);">
+        تجمع منهجية <span class="en">STEAM</span> بين <strong>العلوم (<span class="en">Science</span>)</strong>، <strong>التقنية (<span class="en">Technology</span>)</strong>، <strong>الهندسة (<span class="en">Engineering</span>)</strong>، <strong>الفنون (<span class="en">Arts</span>)</strong>، و<strong>الرياضيات (<span class="en">Mathematics</span>)</strong> لربط التعلم بواقع الحياة. تتيح أدوات الذكاء الاصطناعي للأستاذ دمج هذه المجالات بسهولة في حصة واحدة دون الحاجة لأن يكون خبيراً في كل تخصص:
+      </p>
+      <ul style="font-size:0.86rem; margin-top:6px;">
+        <li><strong>توليد مشاريع متكاملة:</strong> ربط درس علوم أو لغة بتحدٍ هندسي، وحسابات رياضية، وتصميم بصري عبر الفنون.</li>
+        <li><strong>إنتاج نماذج ومحاكاة بصرية:</strong> استخدام أدوات الصور والعروض والبرمجة التفاعلية لتجسيد المفاهيم المجردة أمام الطلاب.</li>
+        <li><strong>تفريع المهام حسب الميول:</strong> تحويل نفس الفكرة إلى تجربة علمية، لوحة فنية، أو نموذج برمجي مصغّر خلال دقائق.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag">تعلّم + جرّب</span> 1.5 كيف تكتب أمراً احترافياً بنموذج <span class="en">ICDF</span>؟</h3>
+      <p style="font-size:0.88rem; color:var(--ink-soft);">
+        بدلاً من كتابة طلبات قصيرة وغامضة تعطي ردوداً سطحية، اعتمد وصفة <strong><span class="en">ICDF</span></strong> الرباعية في كل أمر تكتبه:
+      </p>
+      <div class="icdf-grid">
+        <div class="icdf-card">
+          <span class="icdf-letter">I — Instruction</span>
+          <strong>التعليمة (المهمة)</strong><br/>ماذا تريد بالضبط؟ (صمّم، لخّص، قارن، أنشئ اختباراً...).
+        </div>
+        <div class="icdf-card">
+          <span class="icdf-letter">C — Context</span>
+          <strong>السياق (الدور والجمهور)</strong><br/>من أنت، وما القسم، وما مستوى التلاميذ والهدف التربوي؟
+        </div>
+        <div class="icdf-card">
+          <span class="icdf-letter">D — Data / Details</span>
+          <strong>البيانات والتفاصيل</strong><br/>النص المرجعي، الشروط، القيود، أو أمثلة تبني عليها الأداة.
+        </div>
+        <div class="icdf-card">
+          <span class="icdf-letter">F — Format</span>
+          <strong>الصيغة (شكل المخرج)</strong><br/>جدول، 5 نقاط، بطاقات، قصة قصيرة، أو كود <span class="en">HTML</span>.
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="prompt-box" style="margin-bottom:8px;">
+          <div class="prompt-head"><span>مثال ICDF لأستاذ العلوم / الفيزياء (ثانوية جزائرية)</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ المثال</button></div>
+          <pre><span class="var">[I - التعليمة]</span> صمّم لي نشاطاً تطبيقياً بنظام STEAM لدرس <span class="var">[المحاليل الشاردية أو الانقسام المنصف]</span>.
+<span class="var">[C - السياق]</span> أنا أستاذ علوم في ثانوية بالجزائر، تلاميذ القسم أعمارهم 15–18 سنة ويتفاعلون أفضل مع التجارب والربط بالواقع خلال 15 دقيقة.
+<span class="var">[D - التفاصيل]</span> استخدم أدوات مخبرية أو منزلية بسيطة متوفرة محلياً، واربط الفكرة بمشكلة بيئية أو صحية في الجزائر.
+<span class="var">[F - الصيغة]</span> اعرض الخطة في جدول من 3 أعمدة: (الخطوة | دور التلميذ | سؤال التفكير الناقد).</pre>
+        </div>
+        <div class="prompt-box" style="margin-bottom:8px;">
+          <div class="prompt-head"><span>مثال ICDF لأستاذ اللغة الفرنسية (ثانوية جزائرية)</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ المثال</button></div>
+          <pre><span class="var">[I - التعليمة]</span> أعدّ لي حواراً تفاعلياً قصيراً مع 4 أسئلة فهم وتعبير كتابي بالفرنسية (<span class="var">Texte argumentatif</span>).
+<span class="var">[C - السياق]</span> أنا أستاذ لغة فرنسية في ثانوية جزائرية، لتلاميذ أعمارهم 16–19 سنة مستواهم متوسط ويحتاجون تشجيعاً على التحدث داخل القسم.
+<span class="var">[D - التفاصيل]</span> اجعل الموضوع مرتبطاً بحياة التلاميذ في الجزائر (مثل: التوجيه الجامعي أو التطوع البيئي)، بمفردات واضحة ومستوى B1.
+<span class="var">[F - الصيغة]</span> قدّم النص في 120 كلمة، ثم الأسئلة مرقمة، ثم شبكة تقييم بسيطة من 3 معايير.</pre>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><span class="chk-box"></span><strong>تحقّق:</strong> كتبتُ أو عدّلتُ أمراً واحداً باستخدام العناصر الأربعة (<span class="en">I - C - D - F</span>) ولاحظتُ تحسّن النتيجة.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag info">مرجع معلوماتي</span> 1.6 خريطة فئات أدوات الذكاء الاصطناعي للأستاذ (5 عائلات رئيسية)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">الفئة</th>
+            <th style="width:28%;">أشهر الأمثلة (تحقق من الخطط المجانية)</th>
+            <th style="width:30%;">متى تستخدمها؟</th>
+            <th style="width:24%;">أبرز نقطة حذر</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. المساعدات العامة</strong><br/><span class="en">General LLMs</span></td>
+            <td><span class="en">ChatGPT, Claude, Gemini, Copilot</span></td>
+            <td>العصف الذهني، تخطيط الدروس، صياغة الأسئلة، الرسائل، التلخيص</td>
+            <td>تحتاج سياقاً دقيقاً وتحققاً من المعلومات المحلية</td>
+          </tr>
+          <tr>
+            <td><strong>2. البحث الموثّق</strong><br/><span class="en">Grounded / RAG</span></td>
+            <td><span class="en">Perplexity, NotebookLM, Elicit, Consensus</span></td>
+            <td>استجواب كتابك المدرسي (<span class="en">PDF</span>)، مراجعة الأبحاث، الحقائق بروابط</td>
+            <td>تأكد من جودة المصدر الأصلي الذي ترفعه</td>
+          </tr>
+          <tr>
+            <td><strong>3. منصات تربوية جاهزة</strong><br/><span class="en">EdTech AI Suites</span></td>
+            <td><span class="en">MagicSchool, Diffit, Wayground (Quizizz), Padlet</span></td>
+            <td>قوالب فورية للأساتذة، تكييف قراءة، ألعاب للقسم، تقويم تفاعلي</td>
+            <td>بعضها أقوى بالإنجليزية؛ راجع سلامة اللغة العربية</td>
+          </tr>
+          <tr>
+            <td><strong>4. الوسائط والعروض</strong><br/><span class="en">Creative Studio</span></td>
+            <td><span class="en">Canva AI, Gamma, ElevenLabs, Suno, CapCut</span></td>
+            <td>صور إيضاحية، إنفوجرافيك، عروض شرائح، ملخصات صوتية وفيديو</td>
+            <td>انتبه لحقوق الاستخدام وتشويه النص العربي بالصور</td>
+          </tr>
+          <tr>
+            <td><strong>5. البناء والحلول</strong><br/><span class="en">No-Code Builders</span></td>
+            <td><span class="en">Google AI Studio, Bolt, Lovable, v0, Artifacts</span></td>
+            <td>صفحات مراجعة تفاعلية، حاسبات، محاكاة بسيطة، مساعد للقسم</td>
+            <td>جرّب الأداة على الهاتف والكمبيوتر قبل عرضها للتلاميذ</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag info">مرجع معلوماتي</span> 1.7 الروابط الرسمية لأشهر نماذج وأدوات الذكاء الاصطناعي</h3>
+      <p style="font-size:0.86rem; color:var(--ink-soft);"><strong>انقر على أي أداة لفتحها في نافذة جديدة (<span class="en">Open in new tab</span>)</strong> — واحفظ هذه الصفحة أو اطبعها كمرجع سريع للوصول الآمن والمباشر إلى أشهر النماذج العالمية (تجنب المواقع المقلدة):</p>
+      <div class="link-grid">
+        <a class="model-link" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">ChatGPT (OpenAI)</div><div class="m-cat">مساعد عام + برمجة + صور</div></div>
+          <div class="m-url">https://chatgpt.com ↗</div>
+        </a>
+        <a class="model-link" href="https://claude.ai" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Claude (Anthropic)</div><div class="m-cat">صياغة دقيقة + برمجة + Artifacts</div></div>
+          <div class="m-url">https://claude.ai ↗</div>
+        </a>
+        <a class="model-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Gemini (Google)</div><div class="m-cat">تكامل Google + بحث + وسائط</div></div>
+          <div class="m-url">https://gemini.google.com ↗</div>
+        </a>
+        <a class="model-link" href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Microsoft Copilot</div><div class="m-cat">مساعد عام + تكامل Office</div></div>
+          <div class="m-url">https://copilot.microsoft.com ↗</div>
+        </a>
+        <a class="model-link" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">DeepSeek</div><div class="m-cat">تفكير منطقي + برمجة مجانية</div></div>
+          <div class="m-url">https://chat.deepseek.com ↗</div>
+        </a>
+        <a class="model-link" href="https://grok.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Grok (xAI)</div><div class="m-cat">مساعد عام + أخبار فورية</div></div>
+          <div class="m-url">https://grok.com ↗</div>
+        </a>
+        <a class="model-link" href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Qwen (Alibaba)</div><div class="m-cat">نموذج متعدد اللغات والبرمجة</div></div>
+          <div class="m-url">https://chat.qwen.ai ↗</div>
+        </a>
+        <a class="model-link" href="https://chat.mistral.ai" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Le Chat (Mistral)</div><div class="m-cat">مساعد أوروبي سريع</div></div>
+          <div class="m-url">https://chat.mistral.ai ↗</div>
+        </a>
+        <a class="model-link" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Perplexity</div><div class="m-cat">بحث علمي موثّق بالروابط</div></div>
+          <div class="m-url">https://perplexity.ai ↗</div>
+        </a>
+        <a class="model-link" href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">NotebookLM</div><div class="m-cat">تحليل كتبك وملفاتك (PDF)</div></div>
+          <div class="m-url">https://notebooklm.google.com ↗</div>
+        </a>
+        <a class="model-link" href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Google AI Studio</div><div class="m-cat">تطوير وبناء أدوات ذكية</div></div>
+          <div class="m-url">https://aistudio.google.com ↗</div>
+        </a>
+        <a class="model-link" href="https://lovable.dev" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Lovable / Bolt / v0</div><div class="m-cat">بناء تطبيقات ومواقع بالوصف</div></div>
+          <div class="m-url">https://lovable.dev ↗</div>
+        </a>
+        <a class="model-link" href="https://www.canva.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Canva AI</div><div class="m-cat">تصميم بصري وعروض تعليمية</div></div>
+          <div class="m-url">https://canva.com ↗</div>
+        </a>
+        <a class="model-link" href="https://gamma.app" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Gamma</div><div class="m-cat">إنشاء عروض تقديمية بالذكاء</div></div>
+          <div class="m-url">https://gamma.app ↗</div>
+        </a>
+        <a class="model-link" href="https://suno.com" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">Suno</div><div class="m-cat">توليد أناشيد ومقاطع صوتية</div></div>
+          <div class="m-url">https://suno.com ↗</div>
+        </a>
+        <a class="model-link" href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">
+          <div><div class="m-name">ElevenLabs</div><div class="m-cat">تحويل النص إلى تعليق صوتي</div></div>
+          <div class="m-url">https://elevenlabs.io ↗</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag info">مرجع معلوماتي</span> 1.8 إشارة المرور لحماية بيانات الطلاب (<span class="en">Privacy Traffic Light</span>)</h3>
+      <div class="grid-3">
+        <div class="traffic-card tl-green">
+          <h4>أخضر — آمن دائماً</h4>
+          أفكار دروس، نصوص عامة، أوراق عمل بدون أسماء، أمثلة افتراضية، معايير منهج منشورة.
+        </div>
+        <div class="traffic-card tl-yellow">
+          <h4>أصفر — أزل الهوية أولاً</h4>
+          نصوص طلابية للتصحيح، نتائج اختبارات، خطط علاجية: استبدل الاسم بـ«الطالب أ» واحذف رقم الهوية والمدرسة.
+        </div>
+        <div class="traffic-card tl-red">
+          <h4>أحمر — ممنوع تماماً</h4>
+          الأسماء الكاملة، صور وجوه الطلاب، تقارير صحية أو نفسية، أرقام هواتف أولياء الأمور، أو أسئلة امتحان رسمي سري.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="flow-tag info">مرجع معلوماتي</span> 1.9 مصطلحات أساسية ستتكرر معك في جميع المستويات</h3>
+      <div class="glossary">
+        <div class="g-item"><span class="en">LLM</span><strong>النموذج اللغوي الكبير</strong>نظام يفهم اللغة ويولّدها اعتماداً على الأنماط النصية.</div>
+        <div class="g-item"><span class="en">Hallucination</span><strong>الهلوسة</strong>تأليف معلومة أو مرجع يبدو مقنعاً لكنه غير صحيح واقعياً.</div>
+        <div class="g-item"><span class="en">Context Window</span><strong>نافذة السياق</strong>حجم النصوص التي يستطيع النموذج «تذكّرها» داخل المحادثة الواحدة.</div>
+        <div class="g-item"><span class="en">Grounding / RAG</span><strong>الإسناد للمصادر</strong>إلزام الأداة بالإجابة فقط من ملفاتك أو روابط موثقة.</div>
+        <div class="g-item"><span class="en">Multimodal</span><strong>متعدد الوسائط</strong>قدرة الأداة على قراءة وإنتاج النص والصورة والصوت والفيديو معاً.</div>
+        <div class="g-item"><span class="en">PII</span><strong>البيانات الشخصية</strong>أي معلومة تحدد هوية الطالب أو ولي الأمر (تُحذف قبل اللصق).</div>
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- PART 2: PRACTICE 80% -->
+    <div class="part-banner">
+      <h2>الجزء الثاني: المختبر العملي التطبيقي (<span class="en">Hands-On Labs</span>)</h2>
+      <span class="time-pill">80% • 96 دقيقة تطبيق مباشر (شامل التجارب المصغّرة)</span>
+    </div>
+
+    <!-- LAB 1 -->
+    <article class="lab">
+      <div class="lab-head">
+        <h3>المختبر 1: مقارنة أداتين وجهاً لوجه على مهمة حقيقية من مادتك</h3>
+        <span class="lab-time">20 دقيقة • فردي أو ثنائي</span>
+      </div>
+      <div class="lab-body">
+        <p style="font-size:0.88rem;">بدلاً من سماع آراء الإنترنت عن «أي أداة أفضل»، اختبر أداتين بنفسك على نفس الطلب بالضبط ثم احكم بعينك كأستاذ في الثانوية.</p>
+        <ol class="steps">
+          <li>افتح أداتين في نافذتين متجاورتين (مثلاً: <span class="en">ChatGPT</span> و<span class="en">Gemini</span>، أو <span class="en">Claude</span> و<span class="en">Copilot</span>).</li>
+          <li>انسخ الأمر التالي بعد تعبئة المتغيرات بين الأقواس المربعة، والصقه في الأداتين معاً.</li>
+          <li>اقرأ المخرجين واملأ جدول التقييم أدناه لتكتشف أي أداة أقوى في لغتك وأسلوبك.</li>
+        </ol>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>أمر اختبار المقارنة (انسخ والصق في الأداتين)</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الأمر</button></div>
+          <pre>أنت أستاذ خبير لمادة <span class="var">[المادة، مثلاً: العلوم الطبيعية / الفيزياء / اللغة الفرنسية / الإنجليزية / الرياضيات]</span> في الطور الثانوي بالجزائر.
+أحتاج نشاط تمهيد مشوّق مدته 5 دقائق لدرس: <span class="var">[عنوان الدرس]</span> لتلاميذ القسم <span class="var">[القسم والشعبة، مثلاً: 2 ثانوي علوم تجريبية — أعمار 15–20 سنة]</span>.
+اربط التمهيد بحياة التلاميذ اليومية في البيئة الجزائرية، وقدّم سؤالاً مفتوحاً واحداً يثير فضولهم، مع تجنّب الأسلوب التقريري الممل.
+قدّم الإجابة في 3 نقاط قصيرة فقط باللغة العربية الفصيحة السلسة.</pre>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%;">معيار التقييم (1–5)</th>
+              <th style="width:22%;">الأداة الأولى: _________</th>
+              <th style="width:22%;">الأداة الثانية: _________</th>
+              <th style="width:30%;">ملاحظتك السريعة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>سلامة اللغة العربية وطبيعيتها</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+            <tr><td>مناسبة الفكرة لعمر التلاميذ (15–20 سنة) وبيئتهم</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+            <tr><td>الالتزام بالقيود (5 دقائق / 3 نقاط)</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+            <tr><td><strong>السرعة وسهولة النسخ والتعديل</strong></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- LAB 2 -->
+    <article class="lab">
+      <div class="lab-head">
+        <h3>المختبر 2: صيّاد الهلوسة (<span class="en">Hallucination Hunter</span>)</h3>
+        <span class="lab-time">20 دقيقة • عمل ثنائي</span>
+      </div>
+      <div class="lab-body">
+        <p style="font-size:0.88rem;">الهدف: تدريب عينك على عدم الانخداع بالنبرة الواثقة للذكاء الاصطناعي، وممارسة التحقق السريع عبر أداة بحث موثقة.</p>
+        <ol class="steps">
+          <li>اسأل مساعداً عاماً (بدون تفعيل البحث على الإنترنت إن أمكن) عن <strong>حقيقة محلية دقيقة</strong> أو <strong>عنوان دراسة تربوية عربية مع رابطها</strong> أو <strong>بيت شعر نادر مع قائله وديوانه</strong>.</li>
+          <li>ابحث في الإجابة عن 3 عناصر قابلة للتدقيق: رقم/تاريخ، اسم شخص/مرجع، واقتباس حرفي أو رابط.</li>
+          <li>افتح أداة بحث موثقة (<span class="en">Perplexity</span> أو محرك بحث) أو كتابك المدرسي، وافحص كل عنصر.</li>
+          <li>كرر نفس السؤال داخل الأداة الموثقة وقارن بين وجود المصادر من عدمه.</li>
+        </ol>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>أمر اختبار الدقة والاستشهاد (جرّب أن تكشف الخطأ!)</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الأمر</button></div>
+          <pre>اذكر لي 3 دراسات علمية عربية منشورة بين 2019 و2024 حول <span class="var">[موضوع تربوي مثل: أثر المحاكاة الرقمية في تحصيل تلاميذ المرحلة الثانوية في الفيزياء أو العلوم]</span>.
+أريد لكل دراسة: اسم المؤلف، سنة النشر، اسم المجلة، وأهم نتيجة في سطر واحد.
+إذا لم تكن متأكداً من معلومة فاكتب بوضوح: "أحتاج للتحقق منها".</pre>
+        </div>
+        <div class="worksheet">
+          <div class="worksheet-title">مساحة عمل الأستاذ — تقرير صيد الهلوسة</div>
+          <table>
+            <thead><tr><th>المعلومة التي قدّمها الذكاء الاصطناعي</th><th>الحكم: صحيح / مبالغ فيه / مُختلق</th><th>المصدر الموثوق الذي تحققت منه</th></tr></thead>
+            <tbody>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <div class="page-break"></div>
+
+    <!-- LAB 3 -->
+    <article class="lab">
+      <div class="lab-head">
+        <h3>المختبر 3: مصفوفة أدواتي الأسبوعية (اختر الأداة قبل أن تبدأ)</h3>
+        <span class="lab-time">20 دقيقة • فردي</span>
+      </div>
+      <div class="lab-body">
+        <p style="font-size:0.88rem;">أغلب الأساتذة يضيعون وقتهم لأنهم يطلبون كل شيء من أداة واحدة! راجع آخر أسبوع تدريسي واختر <strong>5 مهام حقيقية</strong> وأسند لكل منها الأداة الأنسب.</p>
+        <div class="worksheet">
+          <div class="worksheet-title">ورقة العمل الرئيسية (مُخرج المستوى الأول — احتفظ بها على مكتبك!)</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:28%;">المهمة الأسبوعية الحقيقية</th>
+                <th style="width:16%;">الوقت الحالي بدون AI</th>
+                <th style="width:20%;">فئة الأداة الأنسب</th>
+                <th style="width:18%;">الأداة التي سأعتمدها</th>
+                <th style="width:18%;">حالة الخصوصية (أخضر/أصفر)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="color:#64748b;">مثال: تلخيص فصل من كتاب الوزارة وبناء دليل مراجعة</td><td>90 د</td><td>بحث موثّق</td><td><span class="en">NotebookLM</span></td><td>أخضر</td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+              <tr><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout gold" style="margin-bottom:0;">
+          <strong>قاعدة 2×2 لتقليل التشتت:</strong> لا تُسجّل في 20 أداة! في الشهر الأول اختر <strong>أداتين أساسيتين فقط</strong> (مساعد عام واحد + أداة بحث موثق مثل <span class="en">NotebookLM</span>) وأتقنهما تماماً قبل إضافة الثالثة.
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 4 -->
+    <article class="lab">
+      <div class="lab-head">
+        <h3>المختبر 4: تطهير البيانات وإعداد «التعليمات المخصصة» بأمان</h3>
+        <span class="lab-time">20 دقيقة • فردي</span>
+      </div>
+      <div class="lab-body">
+        <p style="font-size:0.88rem;">درّب نفسك على تحويل موقف حقيقي في القسم (أحمر/أصفر) إلى نص آمن (أخضر)، ثم فعّل إعداد <span class="en">Custom Instructions</span> في أداتك المفضلة حتى تفهم عملك دائماً دون تكرار التعريف بنفسك.</p>
+        <div class="grid-2">
+          <div class="callout red" style="margin:6px 0;">
+            <strong>قبل (ممنوع ❌):</strong><br/>
+            «التلميذ أمين بن علي من القسم 2 ع ت 1 بثانوية الأمل يعاني من تشتت انتباه وغيابات متكررة، وهذه علاماته 06/20 في الفرض، اكتب رسالة لوالده السيد محمد على رقم 0550...»
+          </div>
+          <div class="callout green" style="margin:6px 0;">
+            <strong>بعد (آمن ✅):</strong><br/>
+            «تلميذ في السنة الثانية ثانوي (17 سنة) بالجزائر يحتاج دعماً إضافياً في التركيز والمواظبة، وحصل على 06/20 في فرض فصلي. اقترح رسالة مهنية مطمئنة وداعمة لولي الأمر مع خطوتين عمليتين بالمنزل.»
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>نص مقترح لإعداد التعليمات المخصصة (<span class="en">Custom Instructions / Profile</span>)</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ الإعداد</button></div>
+          <pre>أنا أستاذ مادة <span class="var">[المادة]</span> للطور الثانوي (تلاميذ أعمارهم 15–20 سنة) في الجزائر.
+- لغتي الأساسية: العربية الفصيحة الواضحة والمناسبة لسن التلاميذ في الثانوية (بأسلوب تربوي دافئ وغير جاف).
+- عند اقتراح أنشطة: اجعلها عملية وقابلة للتنفيذ بأدوات القسم البسيطة وبدون تكاليف إضافية.
+- عند تقديم معلومة تاريخية أو علمية غير مؤكدة: نبّهني بوضوح لأتحقق منها من المنهج الرسمي.
+- فضّل الجداول والنقاط المختصرة على الفقرات الطويلة، واقترح فكرة بديلة للمتعلمين المتعثرين.</pre>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted);"><strong>أين أضعه؟</strong> في <span class="en">ChatGPT</span>: الإعدادات ← التخصيص | في <span class="en">Gemini</span>: المعلومات المحفوظة أو <span class="en">Gems</span> | في <span class="en">Claude</span>: تفضيلات الحساب أو مشروع مخصص (<span class="en">Project</span>).</p>
+      </div>
+    </article>
+
+    <!-- PART 3: TOOLKIT -->
+    <section class="card">
+      <h3>بنك الأوامر السريع للمستوى الأول (قصّ واحتفظ به على مكتبك)</h3>
+      <div class="grid-2">
+        <div class="prompt-box" style="margin:0;">
+          <div class="prompt-head"><span>1. مترجم المفاهيم الصعبة</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ</button></div>
+          <pre>اشرح مفهوم <span class="var">[المفهوم]</span> لقسم <span class="var">[القسم / السنة الثانوية]</span> بثلاث طرق: تشبيه من الحياة اليومية، مثال عملي مصغّر، وخلاصة في جملة واحدة يحفظها التلميذ.</pre>
+        </div>
+        <div class="prompt-box" style="margin:0;">
+          <div class="prompt-head"><span>2. مدقق الملاءمة العمرية</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ</button></div>
+          <pre>اقرأ النص التالي ثم أخبرني: ما الكلمات التي قد يصعب فهمها على تلميذ في الثانوية عمره <span class="var">[15–20]</span> سنة؟ اقترح بدائل أبسط في جدول من عمودين.</pre>
+        </div>
+        <div class="prompt-box" style="margin:0;">
+          <div class="prompt-head"><span>3. مستشار اختيار الأداة</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ</button></div>
+          <pre>أريد إنجاز مهمة: <span class="var">[وصف المهمة]</span>. ما نوع أداة الذكاء الاصطناعي الأنسب لها (مساعد عام / بحث موثّق / وسائط / تفاعلي)؟ وما الذي يجب أن أراجعه بنفسي؟</pre>
+        </div>
+        <div class="prompt-box" style="margin:0;">
+          <div class="prompt-head"><span>4. فاحص الخصوصية السريع</span><button class="copy-btn" onclick="copyPrompt(this)">نسخ</button></div>
+          <pre>لا تجب على محتوى النص القادم؛ فقط حدّد إن كان يحتوي على بيانات شخصية أو معلومات يجب إخفاؤها قبل استخدام الذكاء الاصطناعي.</pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- PART 4: RUBRIC & CHECKLIST -->
+    <div class="part-banner">
+      <h2>بطاقة التحقق ومقياس الإتقان — شارة «المستكشف الواعي»</h2>
+      <span class="time-pill">تقييم سريع خلال 2 دقيقة</span>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" style="margin-bottom:0;">
+        <h3>قائمة التحقق العملية (انقر للتعليم رقمياً أو اطبع وعلّم ✓)</h3>
+        <ul class="checklist">
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>استكشفتُ آفاق المعرفة وجرّبتُ اكتشاف فكرة جديدة في تخصصي.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>جرّبتُ بناء أداة بسيطة بالوصف (علوم / إنجليزية / فيزياء) أو طبّقتُ وصفة <span class="en">ICDF</span>.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>جرّبت أداتين مختلفتين على نفس المهمة وسجّلت الفروق في الجدول.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>كشفتُ معلومة واحدة على الأقل تحتاج تحققاً باستخدام مصدر موثوق.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>أكملتُ مصفوفة أدواتي الأسبوعية بـ5 مهام حقيقية من قسمي.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>فعّلتُ التعليمات المخصصة (<span class="en">Custom Instructions</span>) في أداتي الأساسية.</li>
+          <li onclick="toggleCheck(this)"><span class="chk-box"></span>التزمتُ بعدم إدخال أي اسم طالب أو بيانات شخصية في جميع المختبرات.</li>
+        </ul>
+      </section>
+
+      <section class="card" style="margin-bottom:0;">
+        <h3>تحويل الفضول إلى عادة: تحدّي التوسّع (+30 دقيقة)</h3>
+        <p style="font-size:0.86rem; color:var(--ink-soft);">
+          ارفع ملف <span class="en">PDF</span> لوحدة دراسية واحدة من كتابك المدرسي إلى أداة <span class="en">NotebookLM</span> (أو أي أداة موثّقة)، واطلب منها:
+        </p>
+        <ol style="font-size:0.85rem;">
+          <li>ملخصاً للمفاهيم الأساسية في 10 نقاط مرتبطة بأرقام الصفحات.</li>
+          <li>5 أسئلة شائعة قد يسألها الطلاب مع إجاباتها المقتبسة من النص فقط.</li>
+          <li>تحقّق أن الإجابات لم تضف معلومات من خارج الملف!</li>
+        </ol>
+        <div class="callout green" style="margin:8px 0 0; font-size:0.83rem;">
+          <strong>الأثر المتوقع:</strong> ستلاحظ الفرق الجوهري بين «الدردشة العامة» و«الإسناد إلى منهجك الفعلي».
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:14px;">
+      <h3>مقياس الإتقان للمدرب والتقييم الذاتي (<span class="en">Mastery Rubric</span>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">البُعد</th>
+            <th style="width:26%;">مبتدئ (قيد التطوّر)</th>
+            <th style="width:26%;">متمكّن (حقّق المستوى ✅)</th>
+            <th style="width:26%;">خبير (نموذج يُحتذى ⭐)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>اختيار الأدوات</strong></td>
+            <td>يعتمد أداة واحدة لكل المهام دون مبرّر.</td>
+            <td>يميز بين 3–5 فئات ويختار الأداة الأنسب لمهامه الـ5.</td>
+            <td>يبرّر اختياره بناءً على اللغة، الدقة، والخصوصية، ويقترح بدائل مجانية.</td>
+          </tr>
+          <tr>
+            <td><strong>التحقق النقدي</strong></td>
+            <td>ينسخ مخرجات الأداة كما هي دون مراجعة.</td>
+            <td>يرصد ادعاءً واحداً على الأقل ويتحقق منه من مصدر موثوق.</td>
+            <td>يبني عادة تحقق ثابتة (أرقام، مراجع، لغة، ملاءمة ثقافية).</td>
+          </tr>
+          <tr>
+            <td><strong>الأمان والخصوصية</strong></td>
+            <td>غير متأكد ما المسموح لصقه في الأدوات.</td>
+            <td>يطبق قاعدة الأخضر/الأصفر/الأحمر ويحذف الأسماء قبل اللصق.</td>
+            <td>يصوغ قاعدة خصوصية واضحة لقسمه ويساعد زملاءه في تطبيقها.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>تأمّل سريع قبل المغادرة وجسر إلى المستوى 02</h3>
+      <div class="worksheet" style="margin-top:4px;">
+        <div class="worksheet-title">أكثر مهمة واحدة سأبدأ بتجربة الذكاء الاصطناعي فيها هذا الأسبوع هي:</div>
+        <div class="line-pad"></div>
+        <div class="worksheet-title" style="margin-top:8px;">أكبر «مفاجأة» أو خطأ اكتشفته اليوم أثناء المقارنة هو:</div>
+        <div class="line-pad"></div>
+      </div>
+      <div class="callout gold" style="margin-bottom:0;">
+        <strong>إلى أين نذهب الآن؟ ← المستوى 02: فن هندسة الأوامر للأساتذة (<span class="en">Prompt Engineering</span>)</strong><br/>
+        الآن بعد أن عرفتَ <em>أي أداة</em> تختار وكيف تحمي بياناتك، حان وقت إتقان <em>كيف تخاطب الأداة</em> لتحصل على نتائج احترافية من أول محاولة بدلاً من الردود السطحية المكررة!
+      </div>
+    </section>
+
+    <nav class="page-nav no-print">
+      <a class="btn" href="index.html">← العودة إلى فهرس الدورة</a>
+      <a class="btn btn-accent" href="level-02-prompt-engineering.html">الانتقال للمستوى 02: هندسة الأوامر →</a>
+    </nav>
+
+    <div class="print-footer">
+      <span>سلسلة إتقان الذكاء الاصطناعي للأساتذة • الطور الثانوي (الجزائر) • كتيّب المستوى 01</span>
+      <span>منهج 20% نظري / 80% عملي • رمز الوثيقة: AI-TCHR-L01</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleCheck(li) {
+      li.classList.toggle('checked');
+    }
+
+    function copyPrompt(btn) {
+      const pre = btn.closest('.prompt-box').querySelector('pre');
+      const text = pre.innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'تم النسخ ✓';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      }).catch(() => {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      });
+    }
+  </script>
+</body>
+</html>
